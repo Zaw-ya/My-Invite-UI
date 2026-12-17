@@ -1,4 +1,4 @@
-import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners, importProvidersFrom } from '@angular/core';
+import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners, importProvidersFrom, EnvironmentProviders } from '@angular/core';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideClientHydration, withEventReplay, withNoHttpTransferCache } from '@angular/platform-browser';
@@ -11,6 +11,7 @@ import { LanguageService } from './i18n/language.service';
 import { FontService } from './i18n/font.service';
 import { RespondIoService } from './services/respond-io.service';
 import { acceptLanguageInterceptor } from './i18n/accept-language.interceptor';
+import { provideServiceWorker } from '@angular/service-worker';
 import {
   LucideAngularModule,
   Heart, GraduationCap, Briefcase, Landmark, Users, User, Check,
@@ -35,6 +36,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch(), withInterceptors([acceptLanguageInterceptor])),
     provideClientHydration(withEventReplay(), withNoHttpTransferCache()),
     provideAnimations(),
+    provideServiceWorker('ngsw.json', { enabled: environment.production }),
     provideTransloco({
       config: {
         availableLangs: [...SUPPORTED_LANGUAGE_CODES],
